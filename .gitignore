@@ -1,0 +1,27 @@
+# Secrets - never commit
+config/config.php
+.env*
+
+# Dependencies (installed with composer on the server)
+vendor/
+
+# User uploads (local dev only; on AWS images live in S3)
+uploads/*
+!uploads/README.txt
+
+.DS_Store
+Thumbs.db
+*.log
+
+# Rendered video clips (large; rebuild with docs/video/source/make_video.py)
+docs/video/*.mp4
+docs/video/segments/
+
+# Office lock files
+~$*
+
+# Old Google AI Studio preview files (not part of the PHP app)
+server.ts
+package.json
+tsconfig.json
+metadata.json

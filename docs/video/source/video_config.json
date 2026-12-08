@@ -1,0 +1,389 @@
+{
+ "course": "AWS Group Project · Compute · Storage · Networking · Database",
+ "members": [
+  {
+   "name": "Member 1",
+   "role": "Leader · Compute (EC2)",
+   "cat": "compute"
+  },
+  {
+   "name": "Member 2",
+   "role": "Networking & Database (VPC, RDS)",
+   "cat": "network"
+  },
+  {
+   "name": "Member 3",
+   "role": "Storage & Security (S3, IAM)",
+   "cat": "storage"
+  }
+ ],
+ "segments": [
+  {
+   "id": "title",
+   "layout": "title",
+   "seconds": 10
+  },
+  {
+   "id": "team",
+   "layout": "grid",
+   "part": "MEET THE TEAM",
+   "banner": "Meet the team",
+   "seconds": 30
+  },
+  {
+   "id": "overview",
+   "layout": "talk",
+   "by": 0,
+   "cat": "brand",
+   "part": "OVERVIEW",
+   "seconds": 50,
+   "kicker": "The problem & our solution",
+   "title": "A marketplace made for campus",
+   "bullets": [
+    "Students buy textbooks and gear they only need for one semester",
+    "Social media groups have no search, no categories and no \"sold\" status",
+    "UKLynk: a campus-only marketplace with photos, search and a seller dashboard",
+    "Hosted fully on AWS: EC2, S3, RDS and VPC"
+   ],
+   "facts": {
+    "title": "Built with",
+    "rows": [
+     [
+      "Application",
+      "PHP 8 · MySQL · Bootstrap 5"
+     ],
+     [
+      "Cloud",
+      "Amazon Web Services, us-east-1"
+     ],
+     [
+      "Budget",
+      "USD 10 of AWS credit"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "architecture",
+   "layout": "arch",
+   "by": 0,
+   "cat": "brand",
+   "part": "ARCHITECTURE",
+   "seconds": 75,
+   "kicker": "System architecture",
+   "title": "How the AWS services connect"
+  },
+  {
+   "id": "vpc",
+   "layout": "talk",
+   "by": 1,
+   "cat": "network",
+   "part": "NETWORKING",
+   "seconds": 45,
+   "kicker": "Networking · Amazon VPC",
+   "title": "A private network for UKLynk",
+   "bullets": [
+    "VPC 10.0.0.0/16 across two Availability Zones",
+    "Public subnets host the web server, reached through an Internet Gateway",
+    "Private subnets hold the database, with no route to the internet",
+    "No NAT gateway, saving about USD 32 a month"
+   ],
+   "facts": {
+    "title": "Security groups",
+    "rows": [
+     [
+      "web-sg",
+      "HTTP 80 from anywhere · SSH 22 from our IP"
+     ],
+     [
+      "db-sg",
+      "MySQL 3306 from web-sg only"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vpc_demo",
+   "layout": "screen",
+   "by": 1,
+   "cat": "network",
+   "part": "NETWORKING",
+   "seconds": 90,
+   "kicker": "Live walkthrough",
+   "title": "Creating the VPC and security groups",
+   "bullets": [
+    "VPC and more wizard",
+    "2 public + 2 private subnets",
+    "NAT gateway: None",
+    "Auto-assign public IP",
+    "web-sg and db-sg rules",
+    "Resource map"
+   ]
+  },
+  {
+   "id": "rds",
+   "layout": "talk",
+   "by": 1,
+   "cat": "database",
+   "part": "DATABASE",
+   "seconds": 45,
+   "kicker": "Database · Amazon RDS",
+   "title": "Managed MySQL, kept private",
+   "bullets": [
+    "AWS handles installation, patching and backups",
+    "Runs in the private subnets with Public access set to No",
+    "Only the web server's security group can connect on port 3306",
+    "Stores users, products, categories and admins"
+   ],
+   "facts": {
+    "title": "Configuration",
+    "rows": [
+     [
+      "Engine",
+      "MySQL 8"
+     ],
+     [
+      "Instance",
+      "db.t4g.micro · 20 GB · Single-AZ"
+     ],
+     [
+      "Subnet group",
+      "campus-db-subnets (private)"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rds_demo",
+   "layout": "screen",
+   "by": 1,
+   "cat": "database",
+   "part": "DATABASE",
+   "seconds": 75,
+   "kicker": "Live walkthrough",
+   "title": "Creating the RDS database",
+   "bullets": [
+    "DB subnet group",
+    "MySQL, Free tier template",
+    "Public access: No",
+    "Security group db-sg",
+    "Copy the endpoint"
+   ]
+  },
+  {
+   "id": "s3_iam",
+   "layout": "talk",
+   "by": 2,
+   "cat": "storage",
+   "part": "STORAGE & SECURITY",
+   "seconds": 45,
+   "kicker": "Storage & Security · Amazon S3 + IAM",
+   "title": "Private photos, no stored keys",
+   "bullets": [
+    "Product photos live in S3, not on the web server",
+    "Block Public Access stays on for the whole bucket",
+    "Pre-signed links show each photo for 60 minutes",
+    "An IAM role gives EC2 access, so no keys are in the code"
+   ],
+   "facts": {
+    "title": "Least-privilege policy",
+    "rows": [
+     [
+      "Allowed actions",
+      "PutObject · GetObject · DeleteObject"
+     ],
+     [
+      "Resource",
+      "campus-marketplace-images/products/*"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "s3_demo",
+   "layout": "screen",
+   "by": 2,
+   "cat": "storage",
+   "part": "STORAGE & SECURITY",
+   "seconds": 75,
+   "kicker": "Live walkthrough",
+   "title": "Creating the S3 bucket and IAM role",
+   "bullets": [
+    "Create the bucket",
+    "Keep public access blocked",
+    "Create the EC2 role",
+    "Add the inline JSON policy"
+   ]
+  },
+  {
+   "id": "ec2",
+   "layout": "talk",
+   "by": 0,
+   "cat": "compute",
+   "part": "COMPUTE",
+   "seconds": 45,
+   "kicker": "Compute · Amazon EC2",
+   "title": "One script sets up the server",
+   "bullets": [
+    "t3.micro running Amazon Linux 2023 in a public subnet",
+    "A user data script runs automatically on first boot",
+    "It installs Apache, PHP and the AWS SDK, then clones our code from GitHub",
+    "It writes the config, creates the RDS tables and starts the site"
+   ],
+   "facts": {
+    "title": "Instance",
+    "rows": [
+     [
+      "Type",
+      "t3.micro · Amazon Linux 2023"
+     ],
+     [
+      "Security group",
+      "web-sg"
+     ],
+     [
+      "IAM profile",
+      "campus-marketplace-ec2-role"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ec2_demo",
+   "layout": "screen",
+   "by": 0,
+   "cat": "compute",
+   "part": "COMPUTE",
+   "seconds": 75,
+   "kicker": "Live walkthrough",
+   "title": "Launching the EC2 web server",
+   "bullets": [
+    "AMI and instance type",
+    "Network: public subnet, web-sg",
+    "IAM instance profile",
+    "Paste the user data",
+    "Watch the setup log"
+   ]
+  },
+  {
+   "id": "app_demo",
+   "layout": "screen",
+   "by": 0,
+   "cat": "brand",
+   "part": "LIVE DEMO",
+   "seconds": 120,
+   "kicker": "Live demo",
+   "title": "UKLynk running on AWS",
+   "list_title": "We will show",
+   "bullets": [
+    "Register and log in",
+    "Post an item with a photo",
+    "Photo saved in S3",
+    "Listing saved in RDS",
+    "Unsigned photo link: AccessDenied",
+    "Admin panel"
+   ]
+  },
+  {
+   "id": "testing",
+   "layout": "talk",
+   "by": 2,
+   "cat": "security",
+   "part": "TESTING & SECURITY",
+   "seconds": 45,
+   "kicker": "Testing & security",
+   "title": "Checked at every layer",
+   "bullets": [
+    "12 test cases covering the app, the AWS services and security",
+    "The database can't be reached from the internet",
+    "The bucket is private: an unsigned photo link returns AccessDenied",
+    "Hashed passwords, prepared statements and escaped output in the app"
+   ],
+   "facts": {
+    "title": "Also blocked",
+    "rows": [
+     [
+      "Apache rules",
+      "config, vendor, .git and .sql files return 403 Forbidden"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cost",
+   "layout": "talk",
+   "by": 2,
+   "cat": "database",
+   "part": "COST",
+   "seconds": 40,
+   "kicker": "Cost analysis",
+   "title": "Under USD 0.04 an hour",
+   "bullets": [
+    "A budget alert at USD 5 was set up before anything else",
+    "Smallest instance sizes, Single-AZ database and no NAT gateway",
+    "Everything was deleted after recording"
+   ],
+   "facts": {
+    "title": "Per hour (USD)",
+    "rows": [
+     [
+      "EC2 t3.micro",
+      "0.0104"
+     ],
+     [
+      "RDS db.t4g.micro",
+      "0.0160"
+     ],
+     [
+      "Public IPv4 + storage",
+      "≈ 0.0090"
+     ],
+     [
+      "Total",
+      "≈ 0.036 per hour, about 0.86 per day"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "challenges",
+   "layout": "talk",
+   "by": 2,
+   "cat": "storage",
+   "part": "TEAMWORK",
+   "seconds": 50,
+   "kicker": "Challenges & teamwork",
+   "title": "What we solved together",
+   "bullets": [
+    "Photos on the local disk would be lost, so we moved them to S3",
+    "A hard-coded DB password became a config file kept out of Git",
+    "Access keys were a risk, so we used an IAM role instead",
+    "A NAT gateway would cost too much, so we used a public subnet design"
+   ],
+   "facts": {
+    "title": "Who did what",
+    "rows": [
+     [
+      "{m1}",
+      "Leader · EC2 · GitHub · demo"
+     ],
+     [
+      "{m2}",
+      "VPC · security groups · RDS"
+     ],
+     [
+      "{m3}",
+      "S3 · IAM · testing · cost"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "thanks",
+   "layout": "end",
+   "part": "THANK YOU",
+   "banner": "Thank you for watching",
+   "seconds": 30
+  }
+ ]
+}
